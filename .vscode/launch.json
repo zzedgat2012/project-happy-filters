@@ -1,0 +1,38 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Vite Dev Server",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "npm run dev",
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "Tauri Dev (Windows)",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "npm run tauri -- dev --target x86_64-pc-windows-msvc",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "RUST_BACKTRACE": "1"
+            }
+        },
+        {
+            "name": "Tauri Build (Windows Release)",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "npm run tauri -- build --target x86_64-pc-windows-msvc",
+            "cwd": "${workspaceFolder}"
+        }
+    ],
+    "compounds": [
+        {
+            "name": "Dev: Vite + Tauri (Windows)",
+            "configurations": [
+                "Vite Dev Server",
+                "Tauri Dev (Windows)"
+            ]
+        }
+    ]
+}
